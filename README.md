@@ -9,6 +9,7 @@ Kamu adalah Letnan Arka dengan Exo-Suit prototipe. Rebut kembali 11 sektor, jawa
 ## Fitur
 - Dunia terbuka 3D dengan bukit, lembah, kawah, dataran tinggi bertebing, 3 bangunan stasiun besar yang bisa dimasuki (rover pun muat lewat pintunya), radar bergambar medan dan ketinggian, reruntuhan dan penghalang sebagai tempat berlindung, serta suasana langit dan kabut yang berbeda di tiap sektor. 11 sektor dengan checkpoint, bos, dan soal uji fisika di tiap sektor
 - 3 senjata (senapan dengan red dot, shotgun dengan ghost ring, railgun dengan scope 2x/4x), medkit, granat, jetpack
+- Tangan dan kaki orang pertama (tangan memegang senjata, animasi isi ulang dan ganti senjata, kaki melangkah saat kamera melihat ke bawah), tabrakan dinding yang tepat (kotak berputar, bukan lingkaran)
 - Rover 4x4 dengan kabin interior, fisika gesekan, tikungan, dan tumbukan. Pengemudi fokus menyetir (tanpa senjata), penumpang online bisa menembak dari kursi
 - Drone pendamping KAI-7, toko pedagang dengan sistem kredit, kejadian acak (hujan meteor, badai debu, peti suplai parasut, penyergapan)
 - Mode online co-op sampai 4 pemain (WebRTC lewat PeerJS): revive teman yang tumbang, 4 peran (Serbaguna, Medik, Penyerbu, Teknisi), berbagi amunisi dan medkit, konsol kerja sama dua pemain, penumpang rover yang bisa menembak, titik lemah Titan yang butuh tembakan dua pemain, dan gelombang tekanan yang mengenai semua pemain
@@ -73,12 +74,13 @@ Koneksi memakai server sinyal publik PeerJS, tanpa server milik sendiri. Pada ja
 
 ## Pengujian
 Jalankan `npm test` (atau `node tests/run-all.js`). Butuh Node 18 atau lebih baru, tanpa dependensi tambahan.
-Tes menjalankan kode game apa adanya di dalam sandbox Node dengan mesin 3D tiruan, jadi yang diuji adalah **logika**, bukan tampilan.
+Total 59 tes. Tes menjalankan kode game apa adanya di dalam sandbox Node dengan mesin 3D tiruan, jadi yang diuji adalah **logika**, bukan tampilan.
 
 | Suite | Yang divalidasi |
 |---|---|
 | Fisika (19 tes) | gesekan kinetik (jarak berhenti = v²/2μg) di tanah dan es, traksi a ≤ μg, tinggi lompat dan kekekalan energi mekanik, gerak parabola peluru, rem rover, kekekalan momentum pada tumbukan tak lenting, impuls peluru (Δv = J/m), hukum Kepler 2 dan 3, vis-viva, pad pegas (½kx² = ½mv²), laboratorium simulasi vs teori, konsistensi medan |
-| UI, senjata, scope (9 tes) | model senjata, sight disembunyikan saat membidik, zeroing peluru tepat di crosshair (hip dan ADS), jejak peluru sejajar sumbu pandang, ketahanan terhadap posisi tidak valid, musuh tidak menembus rintangan |
+| UI, senjata, scope (12 tes) | model senjata, sight tetap terlihat saat membidik, tangan dan animasi isi ulang dan ganti senjata, kaki yang bergerak dan disembunyikan saat menyetir, zeroing peluru tepat di crosshair (hip dan ADS), jejak peluru sejajar sumbu pandang, ketahanan terhadap posisi tidak valid, musuh tidak menembus rintangan |
+| Tabrakan dan skala (5 tes) | tinggi bangunan relatif terhadap manusia; pemain, musuh, rover, dan peluru tidak bisa menembus dinding atau bangunan manapun (diuji pada ratusan kombinasi arah dan kecepatan) |
 | Multiplayer (23 tes) | tiga salinan game nyata terhubung lewat jaringan tiruan: pemilihan host, sinkron posisi, sinkron musuh dan misi, kerusakan dari klien ke host, soal uji dan kemajuan sektor, berbagi amunisi dan medkit, revive, konsol kerja sama, titik lemah boss kerja sama, gelombang tekanan, pemain terlambat, host keluar |
 
 **Batas pengujian:** tidak mencakup tampilan (render WebGL), performa, jaringan sungguhan (WebRTC), dan perangkat input nyata.
