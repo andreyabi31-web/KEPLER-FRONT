@@ -1,98 +1,103 @@
-# KEPLER FRONT: Operasi Pemulihan Stasiun Kepler
+# KEPLER FRONT
 
-Game FPS 3D berbasis browser (HTML, CSS, JavaScript, three.js) yang dibuat sebagai proyek akhir mata kuliah Fisika.
-Setiap konsep fisika yang diajarkan menjadi mekanik permainan, bukan sekadar teks.
+A 3D sci-fi shooter built for a university physics course. The laws of physics are the weapon: every bullet, grenade, jump, and rover turn is driven by the equations you learn in class.
 
-**Cerita.** Tahun 2187. AI pemberontak bernama TITAN meretas Stasiun Kepler di planet Kepler-186f.
-Kamu adalah Letnan Arka dengan Exo-Suit prototipe. Rebut kembali 11 sektor, jawab uji teknis di tiap titik pemeriksaan, lalu hancurkan inti Titan.
+**Play it:** https://andreyabi31-web.github.io/KEPLER-FRONT/
 
-## Fitur
-- Dunia terbuka 3D dengan bukit, lembah, kawah, dataran tinggi bertebing, 3 bangunan stasiun besar yang bisa dimasuki (rover pun muat lewat pintunya), radar bergambar medan dan ketinggian, reruntuhan dan penghalang sebagai tempat berlindung, serta suasana langit dan kabut yang berbeda di tiap sektor. 11 sektor dengan checkpoint, bos, dan soal uji fisika di tiap sektor
-- 3 senjata (senapan dengan red dot, shotgun dengan ghost ring, railgun dengan scope 2x/4x), medkit, granat, jetpack
-- Tangan dan kaki orang pertama (tangan memegang senjata, animasi isi ulang dan ganti senjata, kaki melangkah saat kamera melihat ke bawah), tabrakan dinding yang tepat (kotak berputar, bukan lingkaran)
-- Rover 4x4 dengan kabin interior, fisika gesekan, tikungan, dan tumbukan. Pengemudi fokus menyetir (tanpa senjata), penumpang online bisa menembak dari kursi
-- Drone pendamping KAI-7, toko pedagang dengan sistem kredit, kejadian acak (hujan meteor, badai debu, peti suplai parasut, penyergapan)
-- Mode online co-op sampai 4 pemain (WebRTC lewat PeerJS): revive teman yang tumbang, 4 peran (Serbaguna, Medik, Penyerbu, Teknisi), berbagi amunisi dan medkit, konsol kerja sama dua pemain, penumpang rover yang bisa menembak, titik lemah Titan yang butuh tembakan dua pemain, dan gelombang tekanan yang mengenai semua pemain
-- Night Vision (computer vision): deteksi warna, pelacakan antar-frame, grafik v-t
-- Boss Titan 3 fase (armor terbuka dengan titik lemah, gelombang tekanan, animasi kehancuran), musuh penembak jitu, AI yang mencari, berlindung, mengepung, dan memanggil bala bantuan
-- Misi sampingan (selamatkan ilmuwan, cari komponen, aktifkan generator), cerita KAI-7, drum ledak, upgrade senjata, armor, jetpack, dan drone
-- Laboratorium fisika dengan database eksperimen, grafik real-time, lintasan granat, 9 pencapaian
-- Simpan progres, tingkat kesulitan, nilai akhir A+ sampai D, laporan eksperimen fisika, mode pameran
+> In 2187 the rogue AI **TITAN** hacks Kepler Station on the planet Kepler-186f. You are Lieutenant Arka, wearing a prototype Exo-Suit. Retake eleven sectors, rescue the scientists, restore the generators, and destroy the Titan core.
 
-## Kontrol
-| Tombol | Fungsi |
-|---|---|
-| W A S D | Bergerak |
-| Shift | Sprint |
-| Spasi | Lompat (tahan di udara untuk jetpack) |
-| Klik kiri / klik kanan | Tembak / bidik (scope) |
-| Z | Ganti zoom scope railgun (2x / 4x) |
-| 1, 2, 3 | Ganti senjata |
-| R, G, H | Isi ulang, granat, medkit |
-| Q | Serangan orbital (aktif di Sektor 4) |
-| F | Naik atau turun rover |
-| E | Toko pedagang |
-| V | Night Vision (computer vision) |
-| Tab | Sembunyikan atau tampilkan panel rumus di kanan atas |
-| T | Grafik fisika real-time (s-t, v-t, a-t, KE dan PE) |
-| L | Laboratorium fisika (eksperimen proyektil dan gaya-gesekan) |
-| I | Statistik dan pencapaian |
-| Tahan G | Lihat lintasan parabola granat, lepas untuk melempar |
-| B / N | Bagi amunisi / medkit ke teman terdekat (online) |
-| E | Interaksi: toko, selamatkan ilmuwan, hidupkan teman yang tumbang, aktifkan generator dan konsol |
-| C | Kodeks Fisika |
-| M | Matikan atau nyalakan musik |
-| Esc | Jeda (ada tombol Menu utama) |
+## Features
 
-## Peta konsep fisika
-Acuan: Giancoli, *Physics: Principles with Applications*, Bab 1 sampai 7, ditambah proyek JOULE (energi), IMPULSE (momentum), ORBITAL (Kepler), simulasi FBD robotika, dan computer vision.
+- **Open-world 3D combat** with three weapons, grenades, a jetpack, an orbital strike, and a drivable rover.
+- **11 story sectors**, each built around a physics topic, with a briefing, a quiz question, and a mission debriefing report.
+- **Physics Sandbox (K):** change gravity, mass, elasticity, and air resistance, launch objects (J), and watch momentum and energy totals. Includes ready-made elastic and inelastic collision experiments.
+- **Night Vision (V):** a computer-vision demo that detects enemies by color, tracks them between frames, and marks them with brackets.
+- **Living world:** day and night cycle, dust storms, meteor showers, ambient audio, and dynamic music that changes between exploration, combat, and boss fights.
+- **Story events:** SOS distress signals, scientist rescues, a base that grows with each rescue, and TITAN hunter units.
+- **Voice:** KAI-7 and the NPCs speak English using the browser's text-to-speech (press `U` to switch between speech, beep-only, and off).
+- **Online co-op** for up to 4 players using a direct browser-to-browser (WebRTC) connection.
+- **Settings:** quality, resolution, music and effects volume, and a progress reset button.
 
-| Materi | Di dalam game |
-|---|---|
-| Bab 1: Pengukuran, satuan SI | Semua angka HUD memakai satuan SI |
-| Bab 2: Kinematika 1D | Panel v dan a, lompat, jetpack, peti suplai berparasut |
-| Bab 3: Vektor dan gerak 2D | Komponen vx dan vz, peluru dan granat parabola, zeroing senjata |
-| Bab 4: Hukum Newton | Traksi a <= mu*g di es, rekoil (hukum III), rover (F = ma), panel FBD |
-| Bab 5: Gerak melingkar, gravitasi | Rover menikung (Fc = mv^2/r, selip), tikungan miring, satelit elips (Kepler), bobot semu |
-| Bab 6: Usaha, energi, daya | KE, PE, Em, pad pegas (1/2 k x^2), panas dari gesekan, P = F.v |
-| Bab 7: Momentum | Impuls peluru dan granat, tumbukan tak lenting rover, restitusi, pusat massa serpihan, roket jetpack |
-| Computer vision | Night Vision: deteksi warna MERAH/HIJAU/BIRU, pelacakan, filter EMA alpha = 0,25 |
+## Physics topics (Giancoli, 7th edition)
 
-## Menjalankan
-Tidak perlu instalasi. Buka `index.html` di Chrome atau Edge (perlu internet untuk memuat three.js, PeerJS, dan font).
-Atau jalankan server lokal: `python -m http.server 8000` lalu buka `http://localhost:8000`.
+| Chapter | Topic | Where it appears |
+| --- | --- | --- |
+| 1 | Measurement and SI units | All HUD panels use SI units |
+| 2 | One-dimensional kinematics | Jumping, jetpack, falling supply crates |
+| 3 | Vectors and projectile motion | Bullets, grenades, meteors |
+| 4 | Newton's laws, friction | Ice zone, recoil, rover, free-body diagram panel |
+| 5 | Circular motion and gravitation | Banked curves, Kepler's laws, orbital strike |
+| 6 | Work, energy, and power | Spring pads, energy panel, bullet damage as kinetic energy |
+| 7 | Momentum and collisions | Impulse, rover impacts, grenade fragments, sandbox |
 
-## Deploy ke GitHub Pages
-1. Unggah isi folder ini ke repositori GitHub.
-2. Settings, Pages, Source: *Deploy from a branch*, pilih branch `main` dan folder `/ (root)`.
-3. Bagikan link `https://<username>.github.io/<nama-repo>/` ke teman.
+An in-game **Physics Codex (C)** and a laboratory (L) explain the equations and let you run experiments.
 
-## Main online
-Semua pemain membuka link yang sama, mengisi **kode room yang sama** (nama bebas, misalnya `kelompok7`), lalu klik *Main online*.
-Pemain yang masuk pertama menjadi penghubung dan tidak boleh keluar selama yang lain masih bermain.
-Koneksi memakai server sinyal publik PeerJS, tanpa server milik sendiri. Pada jaringan yang memblokir WebRTC, koneksi bisa gagal.
+## Controls
 
-## Pengujian
-Jalankan `npm test` (atau `node tests/run-all.js`). Butuh Node 18 atau lebih baru, tanpa dependensi tambahan.
-Total 59 tes. Tes menjalankan kode game apa adanya di dalam sandbox Node dengan mesin 3D tiruan, jadi yang diuji adalah **logika**, bukan tampilan.
+| Action | Keys |
+| --- | --- |
+| Move | `W` `A` `S` `D`, `Shift` to sprint |
+| Jump / jetpack | `Space` (hold in the air for the jetpack) |
+| Shoot / scope | Left click / right click (`Z` toggles zoom) |
+| Reload / switch weapon | `R` / `1` `2` `3` |
+| Grenade | `G` (hold to preview the trajectory) |
+| Orbital strike | `Q` (unlocked in Sector 4) |
+| Rover | `F` |
+| Medkit / share | `H` / `B` ammo, `N` medkit |
+| Interact (shop, NPCs, revive) | `E` |
+| Night Vision | `V` |
+| Physics Sandbox / launch object | `K` / `J` |
+| Laboratory / Codex | `L` / `C` |
+| Formula panel / graphs / stats | `Tab` / `T` / `I` |
+| Music / NPC voice | `M` / `U` |
+| Pause | `Esc` |
 
-| Suite | Yang divalidasi |
-|---|---|
-| Fisika (19 tes) | gesekan kinetik (jarak berhenti = v²/2μg) di tanah dan es, traksi a ≤ μg, tinggi lompat dan kekekalan energi mekanik, gerak parabola peluru, rem rover, kekekalan momentum pada tumbukan tak lenting, impuls peluru (Δv = J/m), hukum Kepler 2 dan 3, vis-viva, pad pegas (½kx² = ½mv²), laboratorium simulasi vs teori, konsistensi medan |
-| UI, senjata, scope (12 tes) | model senjata, sight tetap terlihat saat membidik, tangan dan animasi isi ulang dan ganti senjata, kaki yang bergerak dan disembunyikan saat menyetir, zeroing peluru tepat di crosshair (hip dan ADS), jejak peluru sejajar sumbu pandang, ketahanan terhadap posisi tidak valid, musuh tidak menembus rintangan |
-| Tabrakan dan skala (5 tes) | tinggi bangunan relatif terhadap manusia; pemain, musuh, rover, dan peluru tidak bisa menembus dinding atau bangunan manapun (diuji pada ratusan kombinasi arah dan kecepatan) |
-| Multiplayer (23 tes) | tiga salinan game nyata terhubung lewat jaringan tiruan: pemilihan host, sinkron posisi, sinkron musuh dan misi, kerusakan dari klien ke host, soal uji dan kemajuan sektor, berbagi amunisi dan medkit, revive, konsol kerja sama, titik lemah boss kerja sama, gelombang tekanan, pemain terlambat, host keluar |
+Gamepads are detected automatically.
 
-**Batas pengujian:** tidak mencakup tampilan (render WebGL), performa, jaringan sungguhan (WebRTC), dan perangkat input nyata.
-Itu tetap perlu dicoba manual di browser dengan beberapa pemain.
+## Playing online
 
-## Teknologi dan atribusi
-- [three.js](https://threejs.org) r128 (MIT), [PeerJS](https://peerjs.com) (MIT), font Chakra Petch dan Barlow (SIL OFL)
-- Semua model, tekstur, dan suara dibuat secara prosedural dalam kode
-- Proyek ini dibuat dengan bantuan asisten AI (Claude, Anthropic)
+1. Everyone opens the same game page.
+2. Everyone enters the **same room code** (any name you make up, for example `team7`) and their own callsign.
+3. Click **Start online**.
 
-## Keterbatasan
-Model 3D disusun dari bentuk dasar, medan masih datar, dan AI musuh masih sederhana. Mode online belum diuji di berbagai jaringan.
+The first player to join acts as the host and should not leave before the others finish. Internet access is required because the networking library (PeerJS) is loaded from a CDN.
 
-## Lisensi
-MIT, lihat `LICENSE`.
+## Run locally
+
+The game is a single self-contained `index.html`. Open it in a modern browser (Chrome or Edge recommended), or serve the folder:
+
+```bash
+npx serve .
+```
+
+three.js and PeerJS are loaded from a CDN, so an internet connection is needed the first time.
+
+## Tests
+
+A lightweight smoke test checks that the page is well formed, that the game script parses, and that the lobby elements exist.
+
+```bash
+npm test
+```
+
+## Deploy
+
+- **GitHub Pages:** put `index.html` in the repository root and enable Pages for the `main` branch.
+- **itch.io:** zip `index.html` at the root of the archive, upload it as an **HTML** project, and tick *This file will be played in the browser*.
+
+## Tech
+
+three.js, the Web Audio API, the Web Speech API, WebRTC (PeerJS), and plain JavaScript in one file.
+
+## Credits
+
+Developed by students of Universitas Negeri Semarang for a Physics course:
+
+- Andrey Arya B. Ibrahim
+- Arya Seta Bimantara
+- Muhammad Rizal Alamsyah
+- Athar Reza Azizullah
+
+## License
+
+MIT. See [LICENSE](LICENSE).
