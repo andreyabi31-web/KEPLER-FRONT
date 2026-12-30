@@ -1,6 +1,6 @@
 {
   "name": "kepler-front",
-  "version": "2.0.0",
+  "version": "2.0.1",
   "description": "KEPLER FRONT: a 3D physics-based sci-fi shooter that runs in the browser.",
   "private": true,
   "license": "MIT",
